@@ -48,7 +48,7 @@ As a parent travelling with kids and seniors, I want a day-by-day plan built fro
       indoorFallback: z.string().optional(),       // required in the monsoon
       tourIds: z.array(z.string()),                // only chosen tours
       legs: z.array(Leg),
-    })).min(1).max(4),
+    })).min(1),
   })
   ```
 - **Model call:** `generateObject` with the `Itinerary` schema and `GEMINI_MODEL`. The prompt passes the dates, travellers (children's ages, seniors, mobility), the season for each date, the chosen journeys, stay and tours, the local travel times and the family limits, and says: "Use only these places, tours and travel times. Put each chosen tour on exactly one day. If a travel time is missing, set minutes to null. Don't add anything that has to be paid for and booked."

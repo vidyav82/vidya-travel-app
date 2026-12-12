@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { todayInIndia } from "@/lib/dates";
-import { MAX_TRIP_DAYS, checkTripRequest, type FieldErrors, type TripRequest } from "@/lib/trip-request";
+import { checkTripRequest, type FieldErrors, type TripRequest } from "@/lib/trip-request";
 import { card, fieldError, input, label, primaryButton } from "@/components/ui";
 
 export type CityOption = { name: string; state: string };
@@ -136,7 +136,7 @@ export function TripForm({ cities, loading, serverErrors, onSubmit }: Props) {
             aria-describedby={shown.startDate ? "startDate-error" : undefined}
           />
         </Field>
-        <Field id="endDate" text={`End date (up to ${MAX_TRIP_DAYS} days)`} error={shown.endDate}>
+        <Field id="endDate" text="End date" error={shown.endDate}>
           <input
             id="endDate"
             type="date"

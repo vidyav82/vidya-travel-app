@@ -74,7 +74,7 @@ export default function Home() {
           India Trip Planner
         </h1>
         <p className="mt-4 text-lg text-white/75">
-          Gentle trips of up to 4 days across India, for families with children and seniors.
+          Gentle trips across India, for families with children and seniors.
         </p>
 
         <div className="mt-10">

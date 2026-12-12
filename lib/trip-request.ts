@@ -1,8 +1,6 @@
 import { z } from "zod";
 import { tripDays } from "@/lib/dates";
 
-export const MAX_TRIP_DAYS = 4;
-
 /**
  * What the family types into the trip form. Shared by the form (for instant
  * messages) and by the API routes (which check it again, and also check that
@@ -13,7 +11,7 @@ export const TripRequest = z
     startCity: z.string().trim().min(2, "Type your start city"),
     destination: z.string().trim().min(2, "Type your destination"),
     startDate: z.iso.date("Pick a start date"),
-    endDate: z.iso.date("Pick an end date"),
+    endDate: z.iso.date("Pick an end date"), // on or after the start date; no maximum length
     adults: z.int("Enter a whole number").min(0).max(10, "At most 10 adults"),
     children: z
       .array(z.int().min(0).max(17, "Children are 17 or younger"))
@@ -40,8 +38,6 @@ export const TripRequest = z
     const days = tripDays(trip.startDate, trip.endDate);
     if (days < 1) {
       ctx.addIssue({ code: "custom", path: ["endDate"], message: "The end date must be on or after the start date" });
-    } else if (days > MAX_TRIP_DAYS) {
-      ctx.addIssue({ code: "custom", path: ["endDate"], message: `Trips can be at most ${MAX_TRIP_DAYS} days` });
     }
   });
 export type TripRequest = z.infer<typeof TripRequest>;

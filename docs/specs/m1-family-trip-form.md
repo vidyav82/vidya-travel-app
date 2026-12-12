@@ -9,9 +9,9 @@ As a parent planning a trip within India with my kids and my parents, I want to 
 
 ## 2. Done when
 - [x] When I open the home page, I can type a start city and a destination city, and as I type I see matching Indian cities and towns (with their state) to pick from.
-- [x] I can pick a start date and an end date (up to 4 days in total, starting today or later), how many adults, children (with ages) and seniors are travelling, tick "Someone in our group has limited mobility", and enter a total trip budget in rupees.
+- [x] I can pick a start date and an end date (any length, starting today or later; the 4-day limit was removed on 2026-12-12), how many adults, children (with ages) and seniors are travelling, tick "Someone in our group has limited mobility", and enter a total trip budget in rupees.
 - [x] When I submit a valid form, I see a summary such as "Bengaluru → Mysuru, 18–21 Dec 2026 (4 days, 3 nights): 2 adults, 2 children (5, 9), 1 senior" and a budget tracker: "Budget ₹40,000 · ₹8,000 kept aside for food, local travel and entry fees · ₹32,000 for bookings, ₹0 used".
-- [x] When a city isn't in India or isn't recognised, I see "We couldn't find this place in India. Check the spelling." When the dates are in the past, longer than 4 days or the wrong way round, the cities are the same, there are no travellers, or the budget is empty or not a number, I see which field needs fixing.
+- [x] When a city isn't in India or isn't recognised, I see "We couldn't find this place in India. Check the spelling." When the dates are in the past or the wrong way round, the cities are the same, there are no travellers, or the budget is empty or not a number, I see which field needs fixing.
 - [x] When I use the form on a phone, every field fits on the screen and can be used without zooming.
 
 ## 3. Not now
@@ -44,7 +44,7 @@ As a parent planning a trip within India with my kids and my parents, I want to 
     startCity: z.string().trim().min(2),           // matched to a City on the server
     destination: z.string().trim().min(2),         // matched to a City on the server
     startDate: z.iso.date(),
-    endDate: z.iso.date(),                         // 1 to 4 days in total, counting both ends
+    endDate: z.iso.date(),                         // on or after startDate; no maximum length
     adults: z.number().int().min(0).max(10),
     children: z.array(z.number().int().min(0).max(17)).max(10), // ages
     seniors: z.number().int().min(0).max(10),
@@ -52,7 +52,7 @@ As a parent planning a trip within India with my kids and my parents, I want to 
     totalBudget: z.number().int().positive().max(10_000_000), // rupees
   })
   ```
-  Extra checks with friendly messages: at least one traveller; start date today or later; end date on or after start date; at most 4 days; start and destination are different cities.
+  Extra checks with friendly messages: at least one traveller; start date today or later; end date on or after start date; start and destination are different cities.
 - **Model call:** none.
 
 ## 5. Tasks

@@ -4,7 +4,7 @@
 
 ## The MVP in one sentence
 
-A family with kids and seniors types a start city and a destination in India, their travel dates (up to 4 days) and a total trip budget. They get the Indian season for those dates and a packing list, then choose transport tickets, a vegetarian stay and guided tours from options that never take them over budget, with booking links and agent contacts, and finally a gentle day-by-day plan built from their choices.
+A family with kids and seniors types a start city and a destination in India, their travel dates and a total trip budget. They get the Indian season for those dates and a packing list, then choose transport tickets, a vegetarian stay and guided tours from options that never take them over budget, with booking links and agent contacts, and finally a gentle day-by-day plan built from their choices.
 
 ## Who it's for
 
@@ -35,7 +35,7 @@ flowchart LR
 
 | # | Spec | What the family gets | Uses AI? |
 | --- | --- | --- | --- |
-| 1 | [M1: Family trip form and budget](m1-family-trip-form.md) | Type start and destination cities (India only), pick travel dates (up to 4 days), who is travelling and a total budget; see a budget tracker | No |
+| 1 | [M1: Family trip form and budget](m1-family-trip-form.md) | Type start and destination cities (India only), pick travel dates, who is travelling and a total budget; see a budget tracker | No |
 | 2 | [M2: Season and packing list](m2-season-packing-list.md) | The Indian season for the travel dates, clothes to pack, and an emergency kit for kids and seniors | No |
 | 3 | [M3: Transport tickets and booking agents](m3-transport-tickets.md) | Ticket options with fares; choose one each way within budget; booking links and agent contacts | No |
 | 4 | [M4: Vegetarian stays](m4-vegetarian-stays.md) | Pure-veg stay options with prices for the nights of the trip; choose one within budget | No |
@@ -75,7 +75,7 @@ Prices are **approximate**, come from data files, and show the date they were ch
 - Peak-season pricing (prices are one approximate figure per option)
 - User accounts, saved or shared trips
 - Maps
-- Trips longer than 4 days, or with more than one destination
+- Trips with more than one destination
 - Non-vegetarian or other dietary options
 - Usage limits on the AI (needed before sharing the link widely)
 

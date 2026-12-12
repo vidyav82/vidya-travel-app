@@ -43,8 +43,7 @@ export const ItineraryFromModel = z.object({
         legs: z.array(LegFromModel),
       }),
     )
-    .min(1)
-    .max(4),
+    .min(1),
 });
 export type ItineraryFromModel = z.infer<typeof ItineraryFromModel>;
 

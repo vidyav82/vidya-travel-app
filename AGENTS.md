@@ -48,6 +48,8 @@ Every feature starts from a one-page spec in `docs/specs/` (copied from `docs/sp
 - `npm run lint`: ESLint
 - `GET /api/health`: checks the Gemini key with one tiny call
 - `POST /api/safety-tip`: asks Gemini for a short travel-safety tip (used by the home page's "Give me a safety tip" button)
+- `POST /api/trip`: checks the family trip form and returns the season, packing list and ticket, stay and tour options from `data/*.json` (no model call)
+- `POST /api/itinerary`: builds the day-by-day plan from the chosen options (calls Gemini)
 
 <!-- BEGIN:nextjs-agent-rules -->
 

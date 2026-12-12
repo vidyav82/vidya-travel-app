@@ -1,0 +1,962 @@
+[
+  {
+    "region": "central",
+    "month": 1,
+    "season": "winter",
+    "temperature": "cool",
+    "rain": false,
+    "description": "Cool mornings and nights, pleasant days"
+  },
+  {
+    "region": "central",
+    "month": 2,
+    "season": "winter",
+    "temperature": "cool",
+    "rain": false,
+    "description": "Cool mornings and nights, pleasant days"
+  },
+  {
+    "region": "central",
+    "month": 3,
+    "season": "summer",
+    "temperature": "warm",
+    "rain": false,
+    "description": "Warm, getting hot by the afternoon"
+  },
+  {
+    "region": "central",
+    "month": 4,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Very hot and dry"
+  },
+  {
+    "region": "central",
+    "month": 5,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Very hot and dry"
+  },
+  {
+    "region": "central",
+    "month": 6,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": true,
+    "description": "Very hot, with monsoon rains usually arriving later in the month"
+  },
+  {
+    "region": "central",
+    "month": 7,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Humid, with frequent heavy rain"
+  },
+  {
+    "region": "central",
+    "month": 8,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Humid, with frequent heavy rain"
+  },
+  {
+    "region": "central",
+    "month": 9,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Humid, with frequent heavy rain"
+  },
+  {
+    "region": "central",
+    "month": 10,
+    "season": "post-monsoon",
+    "temperature": "warm",
+    "rain": false,
+    "description": "Warm days and cooler nights"
+  },
+  {
+    "region": "central",
+    "month": 11,
+    "season": "post-monsoon",
+    "temperature": "warm",
+    "rain": false,
+    "description": "Warm days and cooler nights"
+  },
+  {
+    "region": "central",
+    "month": 12,
+    "season": "winter",
+    "temperature": "cool",
+    "rain": false,
+    "description": "Cool mornings and nights, pleasant days"
+  },
+  {
+    "region": "deccan",
+    "month": 1,
+    "season": "winter",
+    "temperature": "mild",
+    "rain": false,
+    "description": "Pleasant days, cool mornings and nights"
+  },
+  {
+    "region": "deccan",
+    "month": 2,
+    "season": "winter",
+    "temperature": "mild",
+    "rain": false,
+    "description": "Pleasant days, cool mornings and nights"
+  },
+  {
+    "region": "deccan",
+    "month": 3,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Hot and dry, especially in the afternoon"
+  },
+  {
+    "region": "deccan",
+    "month": 4,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Hot and dry, especially in the afternoon"
+  },
+  {
+    "region": "deccan",
+    "month": 5,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Hot and dry, especially in the afternoon"
+  },
+  {
+    "region": "deccan",
+    "month": 6,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Moderate rain and cooler days"
+  },
+  {
+    "region": "deccan",
+    "month": 7,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Moderate rain and cooler days"
+  },
+  {
+    "region": "deccan",
+    "month": 8,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Moderate rain and cooler days"
+  },
+  {
+    "region": "deccan",
+    "month": 9,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Moderate rain and cooler days"
+  },
+  {
+    "region": "deccan",
+    "month": 10,
+    "season": "post-monsoon",
+    "temperature": "mild",
+    "rain": true,
+    "description": "Pleasant, with some showers"
+  },
+  {
+    "region": "deccan",
+    "month": 11,
+    "season": "post-monsoon",
+    "temperature": "mild",
+    "rain": true,
+    "description": "Pleasant, with some showers"
+  },
+  {
+    "region": "deccan",
+    "month": 12,
+    "season": "winter",
+    "temperature": "mild",
+    "rain": false,
+    "description": "Pleasant days, cool mornings and nights"
+  },
+  {
+    "region": "east",
+    "month": 1,
+    "season": "winter",
+    "temperature": "cool",
+    "rain": false,
+    "description": "Pleasant days and chilly nights"
+  },
+  {
+    "region": "east",
+    "month": 2,
+    "season": "winter",
+    "temperature": "cool",
+    "rain": false,
+    "description": "Pleasant days and chilly nights"
+  },
+  {
+    "region": "east",
+    "month": 3,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Hot and humid, with afternoon thunderstorms possible"
+  },
+  {
+    "region": "east",
+    "month": 4,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Hot and humid, with afternoon thunderstorms possible"
+  },
+  {
+    "region": "east",
+    "month": 5,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Hot and humid, with afternoon thunderstorms possible"
+  },
+  {
+    "region": "east",
+    "month": 6,
+    "season": "monsoon",
+    "temperature": "hot",
+    "rain": true,
+    "description": "Humid with heavy rain"
+  },
+  {
+    "region": "east",
+    "month": 7,
+    "season": "monsoon",
+    "temperature": "hot",
+    "rain": true,
+    "description": "Humid with heavy rain"
+  },
+  {
+    "region": "east",
+    "month": 8,
+    "season": "monsoon",
+    "temperature": "hot",
+    "rain": true,
+    "description": "Humid with heavy rain"
+  },
+  {
+    "region": "east",
+    "month": 9,
+    "season": "monsoon",
+    "temperature": "hot",
+    "rain": true,
+    "description": "Humid with heavy rain"
+  },
+  {
+    "region": "east",
+    "month": 10,
+    "season": "post-monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Warm and humid, getting cooler; cyclones are possible on the coast"
+  },
+  {
+    "region": "east",
+    "month": 11,
+    "season": "post-monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Warm and humid, getting cooler; cyclones are possible on the coast"
+  },
+  {
+    "region": "east",
+    "month": 12,
+    "season": "winter",
+    "temperature": "cool",
+    "rain": false,
+    "description": "Pleasant days and chilly nights"
+  },
+  {
+    "region": "himalaya",
+    "month": 1,
+    "season": "winter",
+    "temperature": "cold",
+    "rain": false,
+    "description": "Cold, with snow in higher places; some hill roads can close"
+  },
+  {
+    "region": "himalaya",
+    "month": 2,
+    "season": "winter",
+    "temperature": "cold",
+    "rain": false,
+    "description": "Cold, with snow in higher places; some hill roads can close"
+  },
+  {
+    "region": "himalaya",
+    "month": 3,
+    "season": "summer",
+    "temperature": "cool",
+    "rain": false,
+    "description": "Cool days and cold nights as spring begins"
+  },
+  {
+    "region": "himalaya",
+    "month": 4,
+    "season": "summer",
+    "temperature": "mild",
+    "rain": false,
+    "description": "Mild, pleasant days and cool nights"
+  },
+  {
+    "region": "himalaya",
+    "month": 5,
+    "season": "summer",
+    "temperature": "mild",
+    "rain": false,
+    "description": "Mild, pleasant days and cool nights"
+  },
+  {
+    "region": "himalaya",
+    "month": 6,
+    "season": "summer",
+    "temperature": "mild",
+    "rain": false,
+    "description": "Mild, pleasant days and cool nights"
+  },
+  {
+    "region": "himalaya",
+    "month": 7,
+    "season": "monsoon",
+    "temperature": "mild",
+    "rain": true,
+    "description": "Rainy; landslides can block hill roads"
+  },
+  {
+    "region": "himalaya",
+    "month": 8,
+    "season": "monsoon",
+    "temperature": "mild",
+    "rain": true,
+    "description": "Rainy; landslides can block hill roads"
+  },
+  {
+    "region": "himalaya",
+    "month": 9,
+    "season": "monsoon",
+    "temperature": "mild",
+    "rain": true,
+    "description": "Rainy; landslides can block hill roads"
+  },
+  {
+    "region": "himalaya",
+    "month": 10,
+    "season": "post-monsoon",
+    "temperature": "cool",
+    "rain": false,
+    "description": "Clear, crisp days and cold nights"
+  },
+  {
+    "region": "himalaya",
+    "month": 11,
+    "season": "post-monsoon",
+    "temperature": "cool",
+    "rain": false,
+    "description": "Clear, crisp days and cold nights"
+  },
+  {
+    "region": "himalaya",
+    "month": 12,
+    "season": "winter",
+    "temperature": "cold",
+    "rain": false,
+    "description": "Cold, with snow in higher places; some hill roads can close"
+  },
+  {
+    "region": "kerala-coast",
+    "month": 1,
+    "season": "winter",
+    "temperature": "warm",
+    "rain": false,
+    "description": "Warm, dry and pleasant"
+  },
+  {
+    "region": "kerala-coast",
+    "month": 2,
+    "season": "winter",
+    "temperature": "warm",
+    "rain": false,
+    "description": "Warm, dry and pleasant"
+  },
+  {
+    "region": "kerala-coast",
+    "month": 3,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Hot and humid"
+  },
+  {
+    "region": "kerala-coast",
+    "month": 4,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Hot and humid"
+  },
+  {
+    "region": "kerala-coast",
+    "month": 5,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Hot and humid"
+  },
+  {
+    "region": "kerala-coast",
+    "month": 6,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Very heavy rain"
+  },
+  {
+    "region": "kerala-coast",
+    "month": 7,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Very heavy rain"
+  },
+  {
+    "region": "kerala-coast",
+    "month": 8,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Very heavy rain"
+  },
+  {
+    "region": "kerala-coast",
+    "month": 9,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Very heavy rain"
+  },
+  {
+    "region": "kerala-coast",
+    "month": 10,
+    "season": "post-monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Warm, with heavy afternoon showers"
+  },
+  {
+    "region": "kerala-coast",
+    "month": 11,
+    "season": "post-monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Warm, with heavy afternoon showers"
+  },
+  {
+    "region": "kerala-coast",
+    "month": 12,
+    "season": "winter",
+    "temperature": "warm",
+    "rain": false,
+    "description": "Warm, dry and pleasant"
+  },
+  {
+    "region": "north-plains",
+    "month": 1,
+    "season": "winter",
+    "temperature": "cold",
+    "rain": false,
+    "description": "Cold mornings and nights, with fog some days; mild afternoons"
+  },
+  {
+    "region": "north-plains",
+    "month": 2,
+    "season": "winter",
+    "temperature": "cool",
+    "rain": false,
+    "description": "Cool mornings and pleasant days"
+  },
+  {
+    "region": "north-plains",
+    "month": 3,
+    "season": "summer",
+    "temperature": "warm",
+    "rain": false,
+    "description": "Pleasant mornings and warm afternoons"
+  },
+  {
+    "region": "north-plains",
+    "month": 4,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Very hot and dry, especially from late morning to evening"
+  },
+  {
+    "region": "north-plains",
+    "month": 5,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Very hot and dry, especially from late morning to evening"
+  },
+  {
+    "region": "north-plains",
+    "month": 6,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Very hot and dry, especially from late morning to evening"
+  },
+  {
+    "region": "north-plains",
+    "month": 7,
+    "season": "monsoon",
+    "temperature": "hot",
+    "rain": true,
+    "description": "Hot and humid, with heavy showers some days"
+  },
+  {
+    "region": "north-plains",
+    "month": 8,
+    "season": "monsoon",
+    "temperature": "hot",
+    "rain": true,
+    "description": "Hot and humid, with heavy showers some days"
+  },
+  {
+    "region": "north-plains",
+    "month": 9,
+    "season": "monsoon",
+    "temperature": "hot",
+    "rain": true,
+    "description": "Hot and humid, with heavy showers some days"
+  },
+  {
+    "region": "north-plains",
+    "month": 10,
+    "season": "post-monsoon",
+    "temperature": "warm",
+    "rain": false,
+    "description": "Warm days and cooler evenings"
+  },
+  {
+    "region": "north-plains",
+    "month": 11,
+    "season": "post-monsoon",
+    "temperature": "mild",
+    "rain": false,
+    "description": "Pleasant days and cool evenings"
+  },
+  {
+    "region": "north-plains",
+    "month": 12,
+    "season": "winter",
+    "temperature": "cold",
+    "rain": false,
+    "description": "Cold mornings and nights, with fog some days; mild afternoons"
+  },
+  {
+    "region": "northeast",
+    "month": 1,
+    "season": "winter",
+    "temperature": "cool",
+    "rain": false,
+    "description": "Cool to cold, mostly dry"
+  },
+  {
+    "region": "northeast",
+    "month": 2,
+    "season": "winter",
+    "temperature": "cool",
+    "rain": false,
+    "description": "Cool to cold, mostly dry"
+  },
+  {
+    "region": "northeast",
+    "month": 3,
+    "season": "summer",
+    "temperature": "mild",
+    "rain": true,
+    "description": "Warm, with frequent thunderstorms"
+  },
+  {
+    "region": "northeast",
+    "month": 4,
+    "season": "summer",
+    "temperature": "mild",
+    "rain": true,
+    "description": "Warm, with frequent thunderstorms"
+  },
+  {
+    "region": "northeast",
+    "month": 5,
+    "season": "summer",
+    "temperature": "mild",
+    "rain": true,
+    "description": "Warm, with frequent thunderstorms"
+  },
+  {
+    "region": "northeast",
+    "month": 6,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Very heavy rain; landslides can block hill roads"
+  },
+  {
+    "region": "northeast",
+    "month": 7,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Very heavy rain; landslides can block hill roads"
+  },
+  {
+    "region": "northeast",
+    "month": 8,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Very heavy rain; landslides can block hill roads"
+  },
+  {
+    "region": "northeast",
+    "month": 9,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Very heavy rain; landslides can block hill roads"
+  },
+  {
+    "region": "northeast",
+    "month": 10,
+    "season": "post-monsoon",
+    "temperature": "mild",
+    "rain": false,
+    "description": "Pleasant, with rains easing"
+  },
+  {
+    "region": "northeast",
+    "month": 11,
+    "season": "winter",
+    "temperature": "cool",
+    "rain": false,
+    "description": "Cool to cold, mostly dry"
+  },
+  {
+    "region": "northeast",
+    "month": 12,
+    "season": "winter",
+    "temperature": "cool",
+    "rain": false,
+    "description": "Cool to cold, mostly dry"
+  },
+  {
+    "region": "southeast-coast",
+    "month": 1,
+    "season": "winter",
+    "temperature": "warm",
+    "rain": false,
+    "description": "Warm and pleasant, mostly dry"
+  },
+  {
+    "region": "southeast-coast",
+    "month": 2,
+    "season": "winter",
+    "temperature": "warm",
+    "rain": false,
+    "description": "Warm and pleasant, mostly dry"
+  },
+  {
+    "region": "southeast-coast",
+    "month": 3,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Very hot and humid"
+  },
+  {
+    "region": "southeast-coast",
+    "month": 4,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Very hot and humid"
+  },
+  {
+    "region": "southeast-coast",
+    "month": 5,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Very hot and humid"
+  },
+  {
+    "region": "southeast-coast",
+    "month": 6,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Very hot and humid"
+  },
+  {
+    "region": "southeast-coast",
+    "month": 7,
+    "season": "monsoon",
+    "temperature": "hot",
+    "rain": true,
+    "description": "Hot and humid, with occasional showers"
+  },
+  {
+    "region": "southeast-coast",
+    "month": 8,
+    "season": "monsoon",
+    "temperature": "hot",
+    "rain": true,
+    "description": "Hot and humid, with occasional showers"
+  },
+  {
+    "region": "southeast-coast",
+    "month": 9,
+    "season": "monsoon",
+    "temperature": "hot",
+    "rain": true,
+    "description": "Hot and humid, with occasional showers"
+  },
+  {
+    "region": "southeast-coast",
+    "month": 10,
+    "season": "post-monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "North-east monsoon: heavy rain some days; cyclones are possible"
+  },
+  {
+    "region": "southeast-coast",
+    "month": 11,
+    "season": "post-monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "North-east monsoon: heavy rain some days; cyclones are possible"
+  },
+  {
+    "region": "southeast-coast",
+    "month": 12,
+    "season": "post-monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Rainy spells easing, pleasant temperatures"
+  },
+  {
+    "region": "southern-hills",
+    "month": 1,
+    "season": "winter",
+    "temperature": "cool",
+    "rain": false,
+    "description": "Cool days and cold nights"
+  },
+  {
+    "region": "southern-hills",
+    "month": 2,
+    "season": "winter",
+    "temperature": "cool",
+    "rain": false,
+    "description": "Cool days and cold nights"
+  },
+  {
+    "region": "southern-hills",
+    "month": 3,
+    "season": "summer",
+    "temperature": "mild",
+    "rain": false,
+    "description": "Mild and pleasant; the busiest time to visit"
+  },
+  {
+    "region": "southern-hills",
+    "month": 4,
+    "season": "summer",
+    "temperature": "mild",
+    "rain": false,
+    "description": "Mild and pleasant; the busiest time to visit"
+  },
+  {
+    "region": "southern-hills",
+    "month": 5,
+    "season": "summer",
+    "temperature": "mild",
+    "rain": false,
+    "description": "Mild and pleasant; the busiest time to visit"
+  },
+  {
+    "region": "southern-hills",
+    "month": 6,
+    "season": "monsoon",
+    "temperature": "cool",
+    "rain": true,
+    "description": "Rainy and misty; hill roads can be slow"
+  },
+  {
+    "region": "southern-hills",
+    "month": 7,
+    "season": "monsoon",
+    "temperature": "cool",
+    "rain": true,
+    "description": "Rainy and misty; hill roads can be slow"
+  },
+  {
+    "region": "southern-hills",
+    "month": 8,
+    "season": "monsoon",
+    "temperature": "cool",
+    "rain": true,
+    "description": "Rainy and misty; hill roads can be slow"
+  },
+  {
+    "region": "southern-hills",
+    "month": 9,
+    "season": "monsoon",
+    "temperature": "cool",
+    "rain": true,
+    "description": "Rainy and misty; hill roads can be slow"
+  },
+  {
+    "region": "southern-hills",
+    "month": 10,
+    "season": "post-monsoon",
+    "temperature": "cool",
+    "rain": true,
+    "description": "Cool, with heavy showers some days"
+  },
+  {
+    "region": "southern-hills",
+    "month": 11,
+    "season": "post-monsoon",
+    "temperature": "cool",
+    "rain": true,
+    "description": "Cool, with heavy showers some days"
+  },
+  {
+    "region": "southern-hills",
+    "month": 12,
+    "season": "winter",
+    "temperature": "cool",
+    "rain": false,
+    "description": "Cool days and cold nights"
+  },
+  {
+    "region": "west-coast",
+    "month": 1,
+    "season": "winter",
+    "temperature": "warm",
+    "rain": false,
+    "description": "Warm, dry and pleasant"
+  },
+  {
+    "region": "west-coast",
+    "month": 2,
+    "season": "winter",
+    "temperature": "warm",
+    "rain": false,
+    "description": "Warm, dry and pleasant"
+  },
+  {
+    "region": "west-coast",
+    "month": 3,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Hot and humid"
+  },
+  {
+    "region": "west-coast",
+    "month": 4,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Hot and humid"
+  },
+  {
+    "region": "west-coast",
+    "month": 5,
+    "season": "summer",
+    "temperature": "hot",
+    "rain": false,
+    "description": "Hot and humid"
+  },
+  {
+    "region": "west-coast",
+    "month": 6,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Very heavy rain and rough seas; beaches are unsafe for swimming"
+  },
+  {
+    "region": "west-coast",
+    "month": 7,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Very heavy rain and rough seas; beaches are unsafe for swimming"
+  },
+  {
+    "region": "west-coast",
+    "month": 8,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Very heavy rain and rough seas; beaches are unsafe for swimming"
+  },
+  {
+    "region": "west-coast",
+    "month": 9,
+    "season": "monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Very heavy rain and rough seas; beaches are unsafe for swimming"
+  },
+  {
+    "region": "west-coast",
+    "month": 10,
+    "season": "post-monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Warm and humid, with rain easing"
+  },
+  {
+    "region": "west-coast",
+    "month": 11,
+    "season": "post-monsoon",
+    "temperature": "warm",
+    "rain": true,
+    "description": "Warm and humid, with rain easing"
+  },
+  {
+    "region": "west-coast",
+    "month": 12,
+    "season": "winter",
+    "temperature": "warm",
+    "rain": false,
+    "description": "Warm, dry and pleasant"
+  }
+]

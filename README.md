@@ -48,7 +48,7 @@ flowchart LR
    ```bash
    npm run dev
    ```
-5. **See it.** Open [http://localhost:3000](http://localhost:3000). You should see **India Trip Planner: Coming soon: your trip planner**.
+5. **See it.** Open [http://localhost:3000](http://localhost:3000). You should see **India Trip Planner** with the family trip form. See [the MVP overview](docs/specs/mvp-family-trip.md) for what it does.
    Click **🛡️ Give me a safety tip**. A tip with **✓ Gemini is connected** means your key works.
 
 ### Put it online

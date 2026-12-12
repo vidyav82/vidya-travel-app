@@ -1,0 +1,52 @@
+{
+  "general": [
+    { "item": "Comfortable walking shoes or sandals", "for": "everyone" },
+    { "item": "Modest clothing that covers shoulders and knees, for temples and other religious sites", "for": "everyone" },
+    { "item": "A reusable water bottle for each person", "for": "everyone" },
+    { "item": "A small day bag for water, snacks and medicines", "for": "everyone" },
+    { "item": "Spare clothes in a day bag", "for": "children" },
+    { "item": "Familiar snacks and a small toy or book for the journey", "for": "children" },
+    { "item": "Shoes with good grip, and a walking stick if usually used", "for": "seniors" },
+    { "item": "A small cushion or folding seat for long waits", "for": "seniors" }
+  ],
+  "byTemperature": {
+    "hot": [
+      { "item": "Light, loose cotton or linen clothes", "for": "everyone" },
+      { "item": "Wide-brimmed hats or caps", "for": "everyone" },
+      { "item": "Sunglasses", "for": "everyone" },
+      { "item": "Extra changes of clothes (you'll sweat more)", "for": "children" },
+      { "item": "A light scarf or stole to cover the head and neck in the sun", "for": "seniors" }
+    ],
+    "warm": [
+      { "item": "Light cotton clothes", "for": "everyone" },
+      { "item": "Caps or hats for the sun", "for": "everyone" },
+      { "item": "One light long-sleeved layer for air-conditioned trains and rooms", "for": "everyone" }
+    ],
+    "mild": [
+      { "item": "Cotton clothes for the day", "for": "everyone" },
+      { "item": "A light sweater or jacket for mornings and evenings", "for": "everyone" },
+      { "item": "A warm layer for the evening", "for": "seniors" }
+    ],
+    "cool": [
+      { "item": "Layers: T-shirts plus a sweater or fleece", "for": "everyone" },
+      { "item": "A light jacket", "for": "everyone" },
+      { "item": "Warm night clothes", "for": "children" },
+      { "item": "A warm cap, socks and a shawl", "for": "seniors" }
+    ],
+    "cold": [
+      { "item": "Thermal innerwear", "for": "everyone" },
+      { "item": "A heavy jacket, woollen caps, gloves and warm socks", "for": "everyone" },
+      { "item": "Closed, warm shoes", "for": "everyone" },
+      { "item": "Moisturiser and lip balm for dry air", "for": "everyone" },
+      { "item": "Extra warm layers and a blanket for the journey", "for": "children" },
+      { "item": "Extra warm layers, ear covers and a hot-water bottle", "for": "seniors" }
+    ]
+  },
+  "rain": [
+    { "item": "Umbrellas and light raincoats", "for": "everyone" },
+    { "item": "Quick-dry clothes and waterproof sandals", "for": "everyone" },
+    { "item": "Plastic bags or pouches to keep phones and documents dry", "for": "everyone" },
+    { "item": "Rain covers and extra spare clothes", "for": "children" },
+    { "item": "Non-slip footwear for wet floors and steps", "for": "seniors" }
+  ]
+}

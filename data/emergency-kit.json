@@ -1,0 +1,31 @@
+{
+  "medicines": [
+    { "item": "Each senior's regular prescription medicines, plus a few days' extra", "for": "seniors" },
+    { "item": "Fever and pain relief for children, as advised by your doctor", "for": "children" },
+    { "item": "Oral rehydration salts (ORS)", "for": "everyone" },
+    { "item": "A motion-sickness remedy, as advised by your doctor", "for": "everyone" },
+    { "item": "Any regular medicines for adults in the group", "for": "everyone" }
+  ],
+  "firstAid": [
+    { "item": "Plasters and bandages", "for": "everyone" },
+    { "item": "Antiseptic liquid or cream", "for": "everyone" },
+    { "item": "Insect repellent", "for": "everyone" },
+    { "item": "Sunscreen", "for": "everyone" },
+    { "item": "Hand sanitiser and wet wipes", "for": "everyone" },
+    { "item": "A thermometer", "for": "everyone" }
+  ],
+  "documents": [
+    { "item": "Photo ID for every adult and senior (originals, photocopies and phone photos)", "for": "everyone" },
+    { "item": "Children's ID or birth certificates (copies)", "for": "children" },
+    { "item": "Health insurance cards", "for": "everyone" },
+    { "item": "A written list of each senior's medicines, doses and health conditions", "for": "seniors" },
+    { "item": "Printed or saved tickets and hotel booking", "for": "everyone" }
+  ],
+  "contacts": [
+    { "item": "Your family doctor's phone number", "for": "everyone" },
+    { "item": "An emergency contact at home", "for": "everyone" },
+    { "item": "The hotel's phone number", "for": "everyone" },
+    { "item": "Your booking agent's phone number, if you used one", "for": "everyone" },
+    { "item": "A note in each child's pocket with a parent's phone number", "for": "children" }
+  ]
+}

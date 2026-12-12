@@ -1,0 +1,13 @@
+{
+  "keptAsideShare": 0.2,
+  "keptAsideLabel": "food, local travel and entry fees",
+  "travellersPerRoom": 2,
+  "maxToursPerDay": 2,
+  "maxToursOnTravelDay": 1,
+  "familyLimits": {
+    "firstAndLastDayTravelMinutes": 240,
+    "middleDayTravelMinutes": 120,
+    "minRestMinutes": 60,
+    "latestActivityHour": 20
+  }
+}

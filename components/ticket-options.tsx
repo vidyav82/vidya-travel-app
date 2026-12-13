@@ -39,7 +39,7 @@ export function TicketOptions({ plan, outboundId, returnId, used, onChoose }: Pr
     const usedByOthers = used - (chosen?.total ?? 0);
     return (
       <div className="mt-4">
-        <h3 className="font-semibold text-white">
+        <h3 className="font-semibold text-slate-900">
           {from} → {to}
         </h3>
         {options.length === 0 ? (
@@ -92,7 +92,7 @@ export function TicketOptions({ plan, outboundId, returnId, used, onChoose }: Pr
       <h2 id="tickets-title" className={sectionTitle}>
         🎟️ Tickets there and back
       </h2>
-      <p className="mt-1 text-sm text-white/60">Choose one option each way.</p>
+      <p className="mt-1 text-sm text-slate-600">Choose one option each way.</p>
       {directionList("outbound", plan.tickets.outbound, outboundId, plan.start.name, plan.destination.name)}
       {directionList("return", plan.tickets.return, returnId, plan.destination.name, plan.start.name)}
     </section>

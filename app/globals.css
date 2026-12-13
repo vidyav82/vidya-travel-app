@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
+/* Always light, even when the device is set to dark mode. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fdf8ef;
+  --foreground: #0f172a;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -12,13 +14,6 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
@@ -26,14 +21,9 @@ body {
 }
 
 /*
- * Landing page background: Mysore Palace at night.
- * A deep indigo sky that warms into the gold glow of the palace lights.
- * Layers are listed top first.
+ * Landing page background: a warm cream, like sandstone in daylight.
+ * The photos of places in India sit on top (components/india-backdrop.tsx).
  */
-.bg-palace-night {
-  background-color: #0b1026;
-  background-image:
-    radial-gradient(ellipse 70% 35% at 50% 105%, rgb(252 211 77 / 0.55), transparent 70%),
-    radial-gradient(ellipse 110% 55% at 50% 110%, rgb(234 88 12 / 0.45), transparent 75%),
-    linear-gradient(to bottom, #0b1026 0%, #1e1b4b 50%, #3b1d4a 78%, #7c2d12 100%);
+.bg-india-day {
+  background-color: #fdf8ef;
 }

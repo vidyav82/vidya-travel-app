@@ -35,7 +35,7 @@ export function TourOptions({ plan, tourIds, used, onToggle }: Props) {
       <h2 id="tours-title" className={sectionTitle}>
         🏛️ Guided tours near {plan.destination.name}
       </h2>
-      <p className="mt-1 text-sm text-white/60">
+      <p className="mt-1 text-sm text-slate-600">
         Choose up to {plan.maxTours} tour{plan.maxTours === 1 ? "" : "s"} for your {plan.dates.length}-day trip.
       </p>
 
@@ -74,12 +74,12 @@ export function TourOptions({ plan, tourIds, used, onToggle }: Props) {
                     ? `Getting there: ${LOCAL_MODE_NAMES[tour.travel.mode]}, about ${tour.travel.minutes} min each way`
                     : "Getting there: travel time not known, please check locally"}
                 </p>
-                <p className={fit.warn ? "font-medium text-amber-200" : undefined}>
+                <p className={fit.warn ? "font-medium text-amber-800" : undefined}>
                   {fit.warn && "⚠️ "}
                   {fit.text}
                 </p>
                 {tour.notesForTrip.map((note) => (
-                  <p key={note} className="text-sky-200">
+                  <p key={note} className="text-sky-800">
                     🌦️ {note}
                   </p>
                 ))}

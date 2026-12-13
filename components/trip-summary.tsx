@@ -26,12 +26,12 @@ export function describeTrip(plan: TripPlan) {
 export function TripSummary({ plan }: { plan: TripPlan }) {
   return (
     <section aria-label="Your trip" className={`${card} text-left`}>
-      <p className="text-base font-semibold text-white">{describeTrip(plan)}</p>
-      <p className="mt-1 text-sm text-white/75">
+      <p className="text-base font-semibold text-slate-900">{describeTrip(plan)}</p>
+      <p className="mt-1 text-sm text-slate-700">
         {describeTravellers(plan.trip)}
         {plan.trip.limitedMobility && " · someone has limited mobility"}
       </p>
-      <p className="mt-1 text-xs text-white/50">
+      <p className="mt-1 text-xs text-slate-500">
         {plan.start.state} → {plan.destination.state}
       </p>
     </section>

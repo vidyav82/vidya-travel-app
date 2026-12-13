@@ -41,7 +41,7 @@ export function StayOptions({ plan, stayId, rooms, used, roomsMessage, onChoose,
       ) : (
         <>
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <label htmlFor="rooms" className="text-sm text-white/80">
+            <label htmlFor="rooms" className="text-sm text-slate-700">
               Rooms (suggested: {plan.suggestedRooms})
             </label>
             <input
@@ -55,7 +55,7 @@ export function StayOptions({ plan, stayId, rooms, used, roomsMessage, onChoose,
               className={`${input} w-24`}
             />
           </div>
-          {roomsMessage && <p className="mt-2 text-sm font-medium text-amber-200">{roomsMessage}</p>}
+          {roomsMessage && <p className="mt-2 text-sm font-medium text-amber-800">{roomsMessage}</p>}
 
           <ul className="mt-3 space-y-3">
             {plan.stays.map((stay) => {

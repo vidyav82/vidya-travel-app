@@ -204,10 +204,10 @@ export function TripForm({ cities, loading, serverErrors, onSubmit }: Props) {
         </Field>
       </div>
 
-      <label className="mt-4 flex items-center gap-3 text-sm text-white/85">
+      <label className="mt-4 flex items-center gap-3 text-sm text-slate-800">
         <input
           type="checkbox"
-          className="size-5 accent-amber-300"
+          className="size-5 accent-amber-700"
           checked={values.limitedMobility}
           onChange={(e) => set("limitedMobility", e.target.checked)}
         />

@@ -105,8 +105,9 @@ export function TripPlanner({ cities }: { cities: CityOption[] }) {
     setChoices(next);
   }
 
+  // Every section keeps the reading width; the itinerary widens on large screens to fit the chat.
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 *:mx-auto *:max-w-3xl">
       <TripForm cities={cities} loading={loading} serverErrors={serverErrors} onSubmit={submit} />
       {failure && <p className={errorBox}>{failure}</p>}
 

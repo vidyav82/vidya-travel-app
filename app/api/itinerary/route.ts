@@ -3,7 +3,6 @@ import { generateText, Output } from "ai";
 import { z } from "zod";
 import { BUDGET_RULES } from "@/lib/data/budget-rules";
 import { travelTime } from "@/lib/data/travel-times";
-import { sumCosts } from "@/lib/budget";
 import {
   MISSING_KEY_MESSAGE,
   describeGeminiError,
@@ -17,8 +16,7 @@ import {
   type KnownLeg,
 } from "@/lib/itinerary";
 import { GEMINI_MODEL } from "@/lib/model";
-import { stayTotal } from "@/lib/pricing";
-import { buildTripPlan, checkTrip } from "@/lib/trip-plan";
+import { buildTripPlan, checkTrip, findChoices } from "@/lib/trip-plan";
 
 /**
  * POST /api/itinerary
@@ -45,31 +43,10 @@ export async function POST(request: Request) {
   const plan = buildTripPlan(trip, start, destination);
   const { choices } = parsed.data;
 
-  // Look up each choice among the options for this trip.
-  const outbound = plan.tickets.outbound.find((t) => t.id === choices.outboundId);
-  const back = plan.tickets.return.find((t) => t.id === choices.returnId);
-  const stay = plan.stays.find((s) => s.id === choices.stayId);
-  const tours = choices.tourIds.map((id) => plan.tours.find((t) => t.id === id));
-  if (
-    (choices.outboundId && !outbound) ||
-    (choices.returnId && !back) ||
-    (choices.stayId && !stay) ||
-    tours.some((t) => !t) ||
-    new Set(choices.tourIds).size !== choices.tourIds.length ||
-    choices.tourIds.length > plan.maxTours
-  ) {
-    return Response.json({ error: "Some choices are no longer available. Please choose again." }, { status: 400 });
-  }
-  const chosenTours = tours.filter((t) => t !== undefined);
-  const used = sumCosts([
-    outbound?.total ?? 0,
-    back?.total ?? 0,
-    stay ? stayTotal(stay.pricePerRoomNight, choices.rooms, plan.nights) : 0,
-    ...chosenTours.map((t) => t.total),
-  ]);
-  if (used > plan.budget.forBookings) {
-    return Response.json({ error: "Your choices are over budget. Please change them." }, { status: 400 });
-  }
+  // Look up each choice among the options for this trip, and re-check the budget.
+  const lookup = findChoices(plan, choices);
+  if (!lookup.ok) return Response.json({ error: lookup.error }, { status: 400 });
+  const { outbound, back, stay, tours: chosenTours } = lookup.found;
 
   if (!hasGeminiKey()) {
     return Response.json({ error: MISSING_KEY_MESSAGE }, { status: 503 });

@@ -1,31 +1,31 @@
 /** Shared Tailwind class names, so every card and button looks the same. */
 
-export const card = "rounded-xl border border-white/15 bg-slate-950/40 p-5 backdrop-blur-sm";
+export const card = "rounded-xl border border-slate-200 bg-white/85 p-5 backdrop-blur-sm";
 
-export const sectionTitle = "text-lg font-semibold text-white";
+export const sectionTitle = "text-lg font-semibold text-slate-900";
 
-export const muted = "text-sm text-white/60";
+export const muted = "text-sm text-slate-600";
 
 export const input =
-  "w-full rounded-lg border border-white/20 bg-slate-950/60 px-3 py-2 text-base text-white placeholder:text-white/40 focus-visible:outline-2 focus-visible:outline-amber-200 [color-scheme:dark]";
+  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-amber-700 [color-scheme:light]";
 
-export const label = "mb-1 block text-sm font-medium text-white/80";
+export const label = "mb-1 block text-sm font-medium text-slate-700";
 
-export const fieldError = "mt-1 text-sm text-rose-300";
+export const fieldError = "mt-1 text-sm text-rose-700";
 
 export const primaryButton =
-  "rounded-full bg-amber-300 px-6 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200 disabled:cursor-not-allowed disabled:opacity-60";
+  "rounded-full bg-amber-700 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-amber-900/20 transition hover:bg-amber-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 disabled:cursor-not-allowed disabled:opacity-60";
 
 export const secondaryButton =
-  "rounded-full border border-white/25 px-4 py-1.5 text-sm font-medium text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-amber-200 disabled:cursor-not-allowed disabled:opacity-50";
+  "rounded-full border border-slate-300 px-4 py-1.5 text-sm font-medium text-slate-900 transition hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-amber-700 disabled:cursor-not-allowed disabled:opacity-50";
 
 export const linkButton =
-  "inline-flex items-center rounded-full border border-amber-300/50 px-4 py-1.5 text-sm font-medium text-amber-200 transition hover:bg-amber-300/10 focus-visible:outline-2 focus-visible:outline-amber-200";
+  "inline-flex items-center rounded-full border border-amber-700/50 px-4 py-1.5 text-sm font-medium text-amber-800 transition hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-amber-700";
 
 export const tagStyles: Record<"budget" | "standard" | "comfort", string> = {
-  budget: "bg-emerald-400/15 text-emerald-200",
-  standard: "bg-sky-400/15 text-sky-200",
-  comfort: "bg-fuchsia-400/15 text-fuchsia-200",
+  budget: "bg-emerald-100 text-emerald-800",
+  standard: "bg-sky-100 text-sky-800",
+  comfort: "bg-fuchsia-100 text-fuchsia-800",
 };
 
 export const tagLabels: Record<"budget" | "standard" | "comfort", string> = {
@@ -34,7 +34,7 @@ export const tagLabels: Record<"budget" | "standard" | "comfort", string> = {
   comfort: "Comfort",
 };
 
-export const notice = "rounded-xl border border-white/15 bg-white/5 p-4 text-sm text-white/80";
+export const notice = "rounded-xl border border-slate-200 bg-amber-50/80 p-4 text-sm text-slate-700";
 
 export const errorBox =
-  "rounded-xl border border-rose-300/30 bg-rose-950/50 p-4 text-sm text-rose-100 backdrop-blur-sm";
+  "rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900 backdrop-blur-sm";

@@ -12,6 +12,8 @@ const COLORS = {
   marigold: "#facc15",
   turquoise: "#2dd4bf",
   white: "#ffffff",
+  // Rings drawn on the page background: dark enough to show on the light theme.
+  ring: "#9a3412",
 };
 
 /** Angles (in degrees) for `count` copies spaced evenly, starting at `offset`. */
@@ -38,7 +40,7 @@ export function Rangoli({ className }: RangoliProps) {
       focusable="false"
     >
       {/* Outer scalloped ring */}
-      <circle r="98" fill="none" stroke={COLORS.white} strokeOpacity="0.35" strokeWidth="0.6" strokeDasharray="2 3" />
+      <circle r="98" fill="none" stroke={COLORS.ring} strokeOpacity="0.35" strokeWidth="0.6" strokeDasharray="2 3" />
       {around(16).map((a) => (
         <path key={`outer-${a}`} d={OUTER_PETAL} transform={`rotate(${a})`} fill={COLORS.magenta} />
       ))}
@@ -47,7 +49,7 @@ export function Rangoli({ className }: RangoliProps) {
       ))}
 
       {/* Ring of kolam dots */}
-      <circle r="67" fill="none" stroke={COLORS.white} strokeOpacity="0.4" strokeWidth="0.5" />
+      <circle r="67" fill="none" stroke={COLORS.ring} strokeOpacity="0.4" strokeWidth="0.5" />
       {around(32).map((a) => (
         <circle key={`dot-${a}`} cx="0" cy="-63.5" r="1.6" transform={`rotate(${a})`} fill={COLORS.marigold} />
       ))}

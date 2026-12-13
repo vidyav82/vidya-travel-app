@@ -50,6 +50,7 @@ Every feature starts from a one-page spec in `docs/specs/` (copied from `docs/sp
 - `POST /api/safety-tip`: asks Gemini for a short travel-safety tip (used by the home page's "Give me a safety tip" button)
 - `POST /api/trip`: checks the family trip form and returns the season, packing list and ticket, stay and tour options from `data/*.json` (no model call)
 - `POST /api/itinerary`: builds the day-by-day plan from the chosen options (calls Gemini)
+- `POST /api/chat`: answers questions about the trip beside the itinerary, streaming the reply as text (calls Gemini)
 
 <!-- BEGIN:nextjs-agent-rules -->
 

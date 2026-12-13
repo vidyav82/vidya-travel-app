@@ -1,7 +1,9 @@
+import { IndiaBackdrop } from "@/components/india-backdrop";
 import { SafetyTipButton } from "@/components/safety-tip-button";
 import { Rangoli } from "@/components/rangoli";
 import { TripPlanner } from "@/components/trip-planner";
 import { CITIES } from "@/lib/data/cities";
+import { BACKGROUND_PHOTOS } from "@/lib/photo-credits";
 
 type ChangelogEntry = {
   milestone: string;
@@ -11,6 +13,16 @@ type ChangelogEntry = {
 
 // Newest first. Add an entry here each time you finish a milestone.
 const changelog: ChangelogEntry[] = [
+  {
+    milestone: "M7",
+    title: "Light theme with places in India",
+    changes: ["A bright, always-light page with photos of the Taj Mahal, Mysore Palace, India Gate and the Kerala backwaters"],
+  },
+  {
+    milestone: "M6",
+    title: "Ask about my trip",
+    changes: ["A chat beside the day-by-day plan that answers questions from your trip, word by word as it writes"],
+  },
   {
     milestone: "M5",
     title: "Family itinerary",
@@ -58,59 +70,84 @@ const cityOptions = CITIES.map(({ name, state }) => ({ name, state }));
 
 export default function Home() {
   return (
-    <main className="bg-palace-night relative flex flex-1 items-center justify-center overflow-clip px-6 py-24 text-white">
-      {/* Decorative rangoli art, behind everything */}
+    <main className="bg-india-day relative flex flex-1 items-center justify-center overflow-clip px-6 py-24 text-slate-900">
+      <IndiaBackdrop />
+
+      {/* Decorative rangoli art, behind everything but the photos */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <Rangoli className="absolute bottom-0 left-1/2 w-[150vmin] max-w-none -translate-x-1/2 translate-y-1/2 opacity-20 sm:w-[100vmin]" />
         <Rangoli className="absolute -left-20 -top-20 w-52 opacity-15 sm:-left-28 sm:-top-28 sm:w-80" />
         <Rangoli className="absolute -right-20 -top-20 w-52 opacity-15 sm:-right-28 sm:-top-28 sm:w-80" />
       </div>
 
-      <div className="relative w-full max-w-3xl text-center">
-        <p className="text-sm font-medium uppercase tracking-widest text-amber-300">
-          AI Developers Workshop
-        </p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
-          India Trip Planner
-        </h1>
-        <p className="mt-4 text-lg text-white/75">
-          Gentle trips across India, for families with children and seniors.
-        </p>
+      {/* Wide enough on large screens for the itinerary and chat side by side; everything else keeps the reading width. */}
+      <div className="relative w-full max-w-6xl text-center">
+        <div className="mx-auto max-w-3xl">
+          <p className="text-sm font-medium uppercase tracking-widest text-amber-800">
+            AI Developers Workshop
+          </p>
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+            India Trip Planner
+          </h1>
+          <p className="mt-4 text-lg text-slate-700">
+            Gentle trips across India, for families with children and seniors.
+          </p>
+        </div>
 
         <div className="mt-10">
           <TripPlanner cities={cityOptions} />
         </div>
 
-        <SafetyTipButton />
+        <div className="mx-auto max-w-3xl">
+          <SafetyTipButton />
 
-        <section aria-labelledby="changelog" className="mt-16 text-left">
-          <h2
-            id="changelog"
-            className="text-sm font-medium uppercase tracking-widest text-white/60"
-          >
-            Changelog
-          </h2>
-          <ol className="mt-4 space-y-4">
-            {changelog.map((entry) => (
-              <li
-                key={entry.milestone}
-                className="rounded-xl border border-white/15 bg-slate-950/40 p-5 backdrop-blur-sm"
-              >
-                <p className="flex items-baseline gap-3">
-                  <span className="rounded-md bg-amber-300/15 px-2 py-0.5 font-mono text-xs font-semibold text-amber-200">
-                    {entry.milestone}
-                  </span>
-                  <span className="font-medium">{entry.title}</span>
-                </p>
-                <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-white/80">
-                  {entry.changes.map((change) => (
-                    <li key={change}>{change}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
-        </section>
+          <section aria-labelledby="changelog" className="mt-16 text-left">
+            <h2
+              id="changelog"
+              className="text-sm font-medium uppercase tracking-widest text-slate-600"
+            >
+              Changelog
+            </h2>
+            <ol className="mt-4 space-y-4">
+              {changelog.map((entry) => (
+                <li
+                  key={entry.milestone}
+                  className="rounded-xl border border-slate-200 bg-white/85 p-5 backdrop-blur-sm"
+                >
+                  <p className="flex items-baseline gap-3">
+                    <span className="rounded-md bg-amber-100 px-2 py-0.5 font-mono text-xs font-semibold text-amber-800">
+                      {entry.milestone}
+                    </span>
+                    <span className="font-medium">{entry.title}</span>
+                  </p>
+                  <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-700">
+                    {entry.changes.map((change) => (
+                      <li key={change}>{change}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <footer className="mt-12 text-left text-xs text-slate-600">
+            <h2 className="font-medium">Photo credits</h2>
+            <ul className="mt-1 space-y-0.5">
+              {BACKGROUND_PHOTOS.map((photo) => (
+                <li key={photo.place}>
+                  <a href={photo.sourceUrl} className="underline underline-offset-2 hover:text-slate-900">
+                    {photo.place}
+                  </a>{" "}
+                  by {photo.photographer}, from Wikimedia Commons,{" "}
+                  <a href={photo.licenceUrl} className="underline underline-offset-2 hover:text-slate-900">
+                    {photo.licence}
+                  </a>
+                  . Resized.
+                </li>
+              ))}
+            </ul>
+          </footer>
+        </div>
       </div>
     </main>
   );

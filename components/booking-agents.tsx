@@ -31,45 +31,45 @@ export function BookingAgents({ plan, tripDetails }: Props) {
       <h2 id="agents-title" className={sectionTitle}>
         ☎️ Booking agents
       </h2>
-      <p className="mt-1 text-sm text-white/60">
+      <p className="mt-1 text-sm text-slate-600">
         Prefer to book by phone? Copy your trip details and send them to an agent.
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <button type="button" onClick={copy} className={secondaryButton}>
           📋 Copy trip details
         </button>
-        <span aria-live="polite" className="text-sm text-white/70">
+        <span aria-live="polite" className="text-sm text-slate-600">
           {copied === "done" && "Copied. Paste it into a message to the agent."}
           {copied === "failed" && "Couldn't copy. Select the text below instead."}
         </span>
       </div>
       {copied === "failed" && (
-        <pre className="mt-2 whitespace-pre-wrap rounded-lg bg-slate-950/60 p-3 text-xs text-white/80">{tripDetails}</pre>
+        <pre className="mt-2 whitespace-pre-wrap rounded-lg bg-white p-3 text-xs text-slate-700">{tripDetails}</pre>
       )}
 
       {groups.map(([city, agents]) => (
         <div key={city} className="mt-4">
-          <h3 className="font-semibold text-white">In {city}</h3>
+          <h3 className="font-semibold text-slate-900">In {city}</h3>
           {agents.length === 0 ? (
             <p className={`${notice} mt-2`}>We don&apos;t have booking agents in {city} yet.</p>
           ) : (
             <ul className="mt-2 space-y-3">
               {agents.map((agent) => (
-                <li key={agent.id} className="rounded-xl border border-white/15 bg-slate-950/30 p-4 text-sm text-white/80">
-                  <p className="font-semibold text-white">{agent.name}</p>
+                <li key={agent.id} className="rounded-xl border border-slate-200 bg-white/70 p-4 text-sm text-slate-700">
+                  <p className="font-semibold text-slate-900">{agent.name}</p>
                   <p className="mt-1">
-                    📞 <a href={`tel:${agent.phone.replace(/\s/g, "")}`} className="text-amber-200 underline">{agent.phone}</a>
+                    📞 <a href={`tel:${agent.phone.replace(/\s/g, "")}`} className="text-amber-800 underline">{agent.phone}</a>
                     {agent.email && (
                       <>
                         {" · ✉️ "}
-                        <a href={`mailto:${agent.email}`} className="text-amber-200 underline">{agent.email}</a>
+                        <a href={`mailto:${agent.email}`} className="text-amber-800 underline">{agent.email}</a>
                       </>
                     )}
                   </p>
                   <p className="mt-1">
                     Books: {agent.books.join(", ")} · Languages: {agent.languages.join(", ")}
                   </p>
-                  <p className="mt-1 text-xs text-white/50">Details checked {formatChecked(agent.lastChecked)}</p>
+                  <p className="mt-1 text-xs text-slate-500">Details checked {formatChecked(agent.lastChecked)}</p>
                 </li>
               ))}
             </ul>

@@ -40,16 +40,16 @@ export function PackingList({ plan }: { plan: TripPlan }) {
           const key = `${group}:${entry.item}`;
           return (
             <li key={key}>
-              <label className="flex items-start gap-3 text-sm text-white/85">
+              <label className="flex items-start gap-3 text-sm text-slate-800">
                 <input
                   type="checkbox"
-                  className="mt-0.5 size-4 shrink-0 accent-amber-300"
+                  className="mt-0.5 size-4 shrink-0 accent-amber-700"
                   checked={packed.has(key)}
                   onChange={() => toggle(key)}
                 />
-                <span className={packed.has(key) ? "text-white/45 line-through" : undefined}>
+                <span className={packed.has(key) ? "text-slate-500 line-through" : undefined}>
                   {entry.item}
-                  {entry.for !== "everyone" && <span className="ml-1 text-xs text-amber-200/80">({entry.for})</span>}
+                  {entry.for !== "everyone" && <span className="ml-1 text-xs text-amber-800">({entry.for})</span>}
                 </span>
               </label>
             </li>
@@ -68,8 +68,8 @@ export function PackingList({ plan }: { plan: TripPlan }) {
       {plan.seasons.length > 0 ? (
         <ul className="mt-3 space-y-1">
           {plan.seasons.map((season) => (
-            <li key={season.month} className="text-sm text-white/85">
-              <span className="font-semibold text-amber-200">
+            <li key={season.month} className="text-sm text-slate-800">
+              <span className="font-semibold text-amber-800">
                 {SEASON_NAMES[season.season]} in {plan.destination.name}
               </span>{" "}
               ({monthName(season.month)}): {season.description}
@@ -80,15 +80,15 @@ export function PackingList({ plan }: { plan: TripPlan }) {
         <p className={`${notice} mt-3`}>Season not known for these dates. Here is the general list.</p>
       )}
 
-      <h3 className="mt-5 font-semibold text-white">Clothes and everyday items</h3>
+      <h3 className="mt-5 font-semibold text-slate-900">Clothes and everyday items</h3>
       {checklist("clothes", plan.packing.clothes)}
 
-      <h3 className="mt-5 font-semibold text-white">Emergency kit</h3>
+      <h3 className="mt-5 font-semibold text-slate-900">Emergency kit</h3>
       <p className={`${muted} mt-1`}>This is a checklist, not medical advice. Ask your doctor about medicines.</p>
       <div className="mt-2 grid gap-4 sm:grid-cols-2">
         {KIT_GROUPS.map(([key, title]) => (
           <div key={key}>
-            <h4 className="text-sm font-semibold text-amber-200">{title}</h4>
+            <h4 className="text-sm font-semibold text-amber-800">{title}</h4>
             {checklist(key, plan.packing.kit[key])}
           </div>
         ))}

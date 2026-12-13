@@ -8,8 +8,9 @@ import { seasonsFor, type SeasonEntry } from "@/lib/data/seasons";
 import { staysAt, type Stay } from "@/lib/data/stays";
 import { toursAt, type Tour } from "@/lib/data/tours";
 import { travelTime, type LocalMode } from "@/lib/data/travel-times";
-import { splitBudget, type BudgetSplit } from "@/lib/budget";
+import { splitBudget, sumCosts, type BudgetSplit } from "@/lib/budget";
 import { datesBetween, monthsBetween, todayInIndia, tripDays } from "@/lib/dates";
+import type { ItineraryChoices } from "@/lib/itinerary";
 import { buildPackingList } from "@/lib/packing";
 import { maxTours, priceForGroup, stayTotal, suggestRooms, type GroupPrice } from "@/lib/pricing";
 import { checkTripRequest, type FieldErrors, type TripRequest } from "@/lib/trip-request";
@@ -152,4 +153,49 @@ export function buildTripPlan(trip: TripRequest, start: City, destination: City)
     maxTours: maxTours(days, BUDGET_RULES.maxToursPerDay, BUDGET_RULES.maxToursOnTravelDay),
     cheapestBookings: cheapestParts.length > 0 ? cheapestParts.reduce((a, b) => a + b, 0) : null,
   };
+}
+
+export type FoundChoices = {
+  outbound: TicketOption | undefined;
+  back: TicketOption | undefined;
+  stay: Stay | undefined;
+  tours: TourOption[];
+  /** What the chosen options cost together, in rupees. */
+  used: number;
+};
+
+/**
+ * Looks up the family's chosen ids among this trip's options, so prices and
+ * names always come from the data files, never from the browser. Returns an
+ * error message if a choice isn't available or the choices are over budget.
+ */
+export function findChoices(
+  plan: TripPlan,
+  choices: ItineraryChoices,
+): { ok: true; found: FoundChoices } | { ok: false; error: string } {
+  const outbound = plan.tickets.outbound.find((t) => t.id === choices.outboundId);
+  const back = plan.tickets.return.find((t) => t.id === choices.returnId);
+  const stay = plan.stays.find((s) => s.id === choices.stayId);
+  const tours = choices.tourIds.map((id) => plan.tours.find((t) => t.id === id));
+  if (
+    (choices.outboundId && !outbound) ||
+    (choices.returnId && !back) ||
+    (choices.stayId && !stay) ||
+    tours.some((t) => !t) ||
+    new Set(choices.tourIds).size !== choices.tourIds.length ||
+    choices.tourIds.length > plan.maxTours
+  ) {
+    return { ok: false, error: "Some choices are no longer available. Please choose again." };
+  }
+  const chosenTours = tours.filter((t) => t !== undefined);
+  const used = sumCosts([
+    outbound?.total ?? 0,
+    back?.total ?? 0,
+    stay ? stayTotal(stay.pricePerRoomNight, choices.rooms, plan.nights) : 0,
+    ...chosenTours.map((t) => t.total),
+  ]);
+  if (used > plan.budget.forBookings) {
+    return { ok: false, error: "Your choices are over budget. Please change them." };
+  }
+  return { ok: true, found: { outbound, back, stay, tours: chosenTours, used } };
 }

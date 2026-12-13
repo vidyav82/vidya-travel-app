@@ -43,22 +43,22 @@ export function SafetyTipButton() {
         type="button"
         onClick={getTip}
         disabled={state.status === "loading"}
-        className="rounded-full bg-amber-300 px-6 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200 disabled:cursor-wait disabled:opacity-70"
+        className="rounded-full bg-amber-700 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-amber-900/20 transition hover:bg-amber-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 disabled:cursor-wait disabled:opacity-70"
       >
         {state.status === "loading" ? "Thinking…" : "🛡️ Give me a safety tip"}
       </button>
 
       <div aria-live="polite" className="w-full">
         {state.status === "done" && (
-          <figure className="rounded-xl border border-white/15 bg-slate-950/40 p-4 text-left backdrop-blur-sm">
-            <blockquote className="text-white/90">{state.tip}</blockquote>
-            <figcaption className="mt-2 text-xs text-emerald-300">
+          <figure className="rounded-xl border border-slate-200 bg-white/85 p-4 text-left backdrop-blur-sm">
+            <blockquote className="text-slate-800">{state.tip}</blockquote>
+            <figcaption className="mt-2 text-xs text-emerald-700">
               ✓ Gemini is connected · {state.model}
             </figcaption>
           </figure>
         )}
         {state.status === "error" && (
-          <p className="rounded-xl border border-rose-300/30 bg-rose-950/50 p-4 text-left text-sm text-rose-100 backdrop-blur-sm">
+          <p className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-left text-sm text-rose-900 backdrop-blur-sm">
             {state.message}
           </p>
         )}

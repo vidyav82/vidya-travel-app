@@ -26,6 +26,7 @@ A Next.js web app, built during a two-day workshop, that plans trips across Indi
 - The model ID lives in one place: `GEMINI_MODEL` in `lib/model.ts`. Import it; never type a model name anywhere else.
 - Validate structured model output with a Zod schema (`generateObject` / `Output.object`); never parse free text with regex.
 - Data in `data/*.json` is reference data. Read it; don't invent travel times or seasons in prompts or code.
+- Exchange rates come only from the Frankfurter API (`api.frankfurter.dev`, free, no key) at request time, shown with their date. Never from the model's memory, and never saved into `data/*.json`. Besides Gemini, it's the only outside service the server calls.
 - Keep components small and server-first. Add `"use client"` only where interactivity needs it.
 - `npm run build` must pass **without** an API key set. Anything that needs the key runs at request time, not build time.
 - Prefer small, reviewable changes. Don't add dependencies, databases, auth or analytics unless the current spec asks for them.

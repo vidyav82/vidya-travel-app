@@ -9,9 +9,31 @@ import { card, errorBox, input, primaryButton, secondaryButton, sectionTitle } f
 
 const STARTER_QUESTIONS = [
   "What will the weather be like on our dates?",
-  "What should the seniors pack?",
+  "What is our budget in US dollars?",
   "What should we do if it rains?",
 ];
+
+// Only Google Maps addresses become links; any other address in an answer stays plain text.
+const MAPS_LINK = /(https:\/\/www\.google\.com\/maps\/[^\s<>"]+)/;
+
+/** Shows an answer, with each Google Maps address as a tappable "Open in Google Maps" link. */
+function AnswerText({ text }: { text: string }) {
+  return text.split(MAPS_LINK).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const href = part.replace(/[.,;:!?)\]]+$/, ""); // drop punctuation the sentence put after the link
+    return (
+      <a
+        key={i}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-medium text-amber-800 underline underline-offset-2 hover:text-amber-900"
+      >
+        📍 Open in Google Maps<span className="sr-only"> (new tab)</span>
+      </a>
+    );
+  });
+}
 
 const FRIENDLY_ERROR = "The chat couldn't answer this time. Your question is still in the box, so you can send it again.";
 
@@ -138,7 +160,11 @@ export function TripChat({
             }
           >
             <span className="sr-only">{m.role === "user" ? "You: " : "Answer: "}</span>
-            {m.text || (streaming && i === messages.length - 1 ? "Thinking…" : "")}
+            {m.role === "assistant" && m.text ? (
+              <AnswerText text={m.text} />
+            ) : (
+              m.text || (streaming && i === messages.length - 1 ? "Thinking…" : "")
+            )}
           </p>
         ))}
       </div>

@@ -9,6 +9,7 @@ import type { TripPlan } from "@/lib/trip-plan";
 import { BookingAgents } from "@/components/booking-agents";
 import { BudgetTracker } from "@/components/budget-tracker";
 import { ItineraryView } from "@/components/itinerary-view";
+import { MapsLinks } from "@/components/maps-links";
 import { TripChat } from "@/components/trip-chat";
 import { PackingList } from "@/components/packing-list";
 import { StayOptions } from "@/components/stay-options";
@@ -141,6 +142,7 @@ export function TripPlanner({ cities }: { cities: CityOption[] }) {
               </p>
             )}
             <PackingList plan={plan} />
+            <MapsLinks plan={plan} stayId={choices.stayId} />
             <TicketOptions
               plan={plan}
               outboundId={choices.outboundId}

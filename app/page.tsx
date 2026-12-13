@@ -14,6 +14,16 @@ type ChangelogEntry = {
 // Newest first. Add an entry here each time you finish a milestone.
 const changelog: ChangelogEntry[] = [
   {
+    milestone: "M9",
+    title: "Currency converter in the chat",
+    changes: ["Ask the chat to convert money, using today's Frankfurter (European Central Bank) rate with its date"],
+  },
+  {
+    milestone: "M8",
+    title: "Hospitals and places on Google Maps",
+    changes: ["Free Google Maps links to hospitals near your stay and to each place you visit, with the emergency number 112"],
+  },
+  {
     milestone: "M7",
     title: "Light theme with places in India",
     changes: ["A bright, always-light page with photos of the Taj Mahal, Mysore Palace, India Gate and the Kerala backwaters"],

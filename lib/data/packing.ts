@@ -16,6 +16,8 @@ export const PackingGuide = z.object({
 });
 
 export const EmergencyKit = z.object({
+  /** India's single emergency number, shown with the Google Maps links. */
+  emergencyNumber: z.object({ number: z.string().regex(/^\d{3}$/), label: z.string() }),
   medicines: z.array(PackingItem),
   firstAid: z.array(PackingItem),
   documents: z.array(PackingItem),

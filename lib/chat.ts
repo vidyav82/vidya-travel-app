@@ -2,6 +2,7 @@ import { z } from "zod";
 import { formatRupees } from "@/lib/budget";
 import { MAX_CHAT_MESSAGES, MAX_QUESTION_LENGTH } from "@/lib/chat-limits";
 import { ItineraryChoices } from "@/lib/itinerary";
+import { mapsDirectionsUrl, mapsSearchUrl, siteLocation, stayLocation } from "@/lib/maps-links";
 import { stayTotal } from "@/lib/pricing";
 import type { FoundChoices, TripPlan } from "@/lib/trip-plan";
 
@@ -71,6 +72,8 @@ export function buildChatSystemPrompt(
 ) {
   const { trip, budget } = plan;
   const tourName = new Map(plan.tours.map((t) => [t.id, t.site]));
+  const destination = `${plan.destination.name}, ${plan.destination.state}`;
+  const from = stayLocation(plan, found.stay);
 
   const facts = {
     trip: {
@@ -92,6 +95,8 @@ export function buildChatSystemPrompt(
       keptAside: `${formatRupees(budget.keptAside)} (${plan.budget.keptAsideLabel})`,
       usedByChoices: formatRupees(found.used),
       leftForBookings: formatRupees(budget.forBookings - found.used),
+      // Plain numbers, for currency conversions.
+      inRupees: { total: budget.total, forBookings: budget.forBookings, used: found.used, left: budget.forBookings - found.used },
     },
     chosen: {
       journeyThere: found.outbound
@@ -136,6 +141,18 @@ export function buildChatSystemPrompt(
       tours: plan.tours.map((t) => `${t.site}: ${formatRupees(t.total)} for the family`),
     },
     packing: plan.packing,
+    emergencyNumber: `${plan.emergencyNumber.number}: ${plan.emergencyNumber.label}`,
+    // Free Google Maps links, built here so the model never has to make one up.
+    googleMapsLinks: {
+      hospitalsNearStay: mapsSearchUrl(`hospitals near ${from}`),
+      hospitalsIn: mapsSearchUrl(`hospitals in ${destination}`),
+      placesToVisit: mapsSearchUrl(`places to visit in ${destination}`),
+      tours: plan.tours.map((t) => ({
+        site: t.site,
+        onMap: mapsSearchUrl(siteLocation(plan, t.site)),
+        directionsFromStay: mapsDirectionsUrl(from, siteLocation(plan, t.site)),
+      })),
+    },
     bookingSites: plan.bookingSites.map((s) => ({ for: s.mode, name: s.name, link: s.url, tips: s.familyTips })),
     bookingAgents: [...plan.agents.start, ...plan.agents.destination].map((a) => ({
       name: a.name,
@@ -163,6 +180,10 @@ export function buildChatSystemPrompt(
     "You are a kind helper answering a family's questions about their trip in India. The family includes children and/or seniors.",
     "Answer only from the trip facts below. Never make up prices, timings, travel times, phone numbers, addresses, hotels, tours, opening hours or bookings.",
     "If the answer isn't in the facts, say plainly that you don't know, and suggest checking the booking site or a booking agent listed below (or locally, if neither fits).",
+    "You can't look up real places, so never name a hospital, address, phone number or opening time that isn't in the trip facts.",
+    "For questions about hospitals, places, distances, routes or opening hours, say in one short sentence that you can't look these up, then give the best matching link from googleMapsLinks, copied exactly, on its own line, so the family can check on Google Maps. If none fits, give a link in the same format: https://www.google.com/maps/search/?api=1&query= followed by the search words joined with +.",
+    `If someone may be hurt, ill or in danger, begin your answer with "Call ${plan.emergencyNumber.number} now (${plan.emergencyNumber.label})." and keep the rest short.`,
+    "For any money conversion, call the convertCurrency tool; never use an exchange rate from memory or do the sum yourself. When the family says 'our budget', 'what's left', 'the stay' or 'the tickets', use those amounts from the trip facts (budget.inRupees for the budget). Give the converted amount, the date of the rate, and remind them that banks and exchange counters charge a bit more. If the tool says the rate isn't available, say so kindly and don't guess.",
     "For general travel advice (pacing, rest, heat, rain, what to carry) you may give common-sense tips that fit the season and the travellers, without specific numbers you weren't given.",
     "You can't change the plan, the choices or the budget, and you can't book anything. If asked, explain how the family can do it on the page or with the booking links.",
     "If the question isn't about this trip or travel in India, say so politely in one sentence and offer to help with the trip.",

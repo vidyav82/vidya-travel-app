@@ -3,7 +3,7 @@ import { BOOKING_SITES, type BookingSite } from "@/lib/data/booking-sites";
 import { BUDGET_RULES } from "@/lib/data/budget-rules";
 import { findCity, type City } from "@/lib/data/cities";
 import { faresFor, type Fare } from "@/lib/data/fares";
-import { EMERGENCY_KIT, PACKING_GUIDE } from "@/lib/data/packing";
+import { EMERGENCY_KIT, PACKING_GUIDE, type EmergencyKit } from "@/lib/data/packing";
 import { seasonsFor, type SeasonEntry } from "@/lib/data/seasons";
 import { staysAt, type Stay } from "@/lib/data/stays";
 import { toursAt, type Tour } from "@/lib/data/tours";
@@ -46,6 +46,7 @@ export type TripPlan = {
   maxTours: number;
   /** The cheapest tickets and stay together, when any are in the data. */
   cheapestBookings: number | null;
+  emergencyNumber: EmergencyKit["emergencyNumber"];
 };
 
 export type CheckedTrip =
@@ -152,6 +153,7 @@ export function buildTripPlan(trip: TripRequest, start: City, destination: City)
     tours: tourOptions(trip, destination.id, seasons),
     maxTours: maxTours(days, BUDGET_RULES.maxToursPerDay, BUDGET_RULES.maxToursOnTravelDay),
     cheapestBookings: cheapestParts.length > 0 ? cheapestParts.reduce((a, b) => a + b, 0) : null,
+    emergencyNumber: EMERGENCY_KIT.emergencyNumber,
   };
 }
 

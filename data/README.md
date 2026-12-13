@@ -9,7 +9,7 @@ The app reads these files; it never asks the model to guess them. Each file is c
 | `indian-cities.json` | Indian cities and towns the form accepts, with state, climate region and other names (Bangalore → Bengaluru) | ✅ Filled in |
 | `india-seasons.json` | Season, temperature, rain and a short description for each climate region and month | ✅ Filled in (general climate guide) |
 | `packing-guide.json` | Clothes by temperature, extra items for rain, and general items | ✅ Filled in |
-| `emergency-kit.json` | The emergency checklist: medicines, first aid, documents, contacts | ✅ Filled in |
+| `emergency-kit.json` | India's emergency number (112) and the emergency checklist: medicines, first aid, documents, contacts | ✅ Filled in |
 | `budget-rules.json` | Share of the budget kept aside, travellers per room, tours per day, family pace limits | ✅ Filled in |
 | `booking-sites.json` | The official booking site for each travel mode, with family tips | ⚠️ Trains only |
 | `transport-fares.json` | Approximate fares between cities, by mode and class | ❌ Empty: needs real data |

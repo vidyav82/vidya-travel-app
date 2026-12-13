@@ -1,6 +1,7 @@
 import { google } from "@ai-sdk/google";
-import { streamText } from "ai";
+import { isStepCount, streamText, tool } from "ai";
 import { ChatRequest, buildChatSystemPrompt } from "@/lib/chat";
+import { ConversionRequest, convertCurrency } from "@/lib/currency";
 import { MISSING_KEY_MESSAGE, describeGeminiError, hasGeminiKey } from "@/lib/gemini-errors";
 import { GEMINI_MODEL } from "@/lib/model";
 import { buildTripPlan, checkTrip, findChoices } from "@/lib/trip-plan";
@@ -39,6 +40,16 @@ export async function POST(request: Request) {
     model: google(GEMINI_MODEL),
     system: buildChatSystemPrompt(plan, choices.rooms, lookup.found, itinerary),
     messages: messages.map((m) => ({ role: m.role, content: m.text })),
+    tools: {
+      // Gemini asks for a conversion; Frankfurter does the arithmetic, so no rate comes from memory.
+      convertCurrency: tool({
+        description: "Convert an amount of money between currencies using today's Frankfurter (European Central Bank) rate.",
+        inputSchema: ConversionRequest,
+        execute: convertCurrency,
+      }),
+    },
+    // Room to call the tool (twice, for two currencies) and then answer.
+    stopWhen: isStepCount(3),
     maxOutputTokens: 500,
     temperature: 0.3,
     // Stop if the family presses Stop (the browser cancels the request) or after 30 seconds.

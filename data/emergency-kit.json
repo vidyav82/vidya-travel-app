@@ -1,4 +1,5 @@
 {
+  "emergencyNumber": { "number": "112", "label": "India's emergency number for police, fire and ambulance" },
   "medicines": [
     { "item": "Each senior's regular prescription medicines, plus a few days' extra", "for": "seniors" },
     { "item": "Fever and pain relief for children, as advised by your doctor", "for": "children" },

@@ -8,16 +8,17 @@ import type { TripPlan } from "@/lib/trip-plan";
 import { card, errorBox, input, primaryButton, secondaryButton, sectionTitle } from "@/components/ui";
 
 const STARTER_QUESTIONS = [
-  "Is any day too tiring for the seniors?",
+  "What will the weather be like on our dates?",
+  "What should the seniors pack?",
   "What should we do if it rains?",
-  "What should the children carry each day?",
 ];
 
 const FRIENDLY_ERROR = "The chat couldn't answer this time. Your question is still in the box, so you can send it again.";
 
 /**
- * "Ask about my trip": a chat next to the day-by-day plan. Answers stream in
- * word by word from /api/chat. Nothing is saved; it clears when the plan changes.
+ * "Ask about my trip": shown as soon as the trip is planned. Answers stream in
+ * word by word from /api/chat. Once the day-by-day plan is made, the chat
+ * knows it too. Nothing is saved; it clears when a new trip is planned.
  */
 export function TripChat({
   plan,
@@ -26,7 +27,7 @@ export function TripChat({
 }: {
   plan: TripPlan;
   choices: ItineraryChoices;
-  itinerary: Itinerary;
+  itinerary: Itinerary | null;
 }) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [question, setQuestion] = useState("");
@@ -103,12 +104,12 @@ export function TripChat({
   }
 
   return (
-    <section aria-labelledby="chat-title" className={`${card} flex flex-col text-left lg:max-h-[calc(100vh-9rem)]`}>
+    <section aria-labelledby="chat-title" className={`${card} flex flex-col text-left lg:max-h-[calc(100vh-2rem)]`}>
       <h2 id="chat-title" className={sectionTitle}>
         💬 Ask about my trip
       </h2>
       <p className="mt-1 text-sm text-slate-600">
-        Answers come from your plan and choices. It can&apos;t change bookings.
+        Answers come from your trip and choices{itinerary ? " and your day-by-day plan" : ""}. It can&apos;t change bookings.
       </p>
 
       <div aria-live="polite" className="mt-4 min-h-24 flex-1 space-y-3 overflow-y-auto pr-1">

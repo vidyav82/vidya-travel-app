@@ -4,10 +4,12 @@ import { useState } from "react";
 import { formatRupees, sumCosts } from "@/lib/budget";
 import { stayTotal } from "@/lib/pricing";
 import type { FieldErrors, TripRequest } from "@/lib/trip-request";
+import type { Itinerary } from "@/lib/itinerary";
 import type { TripPlan } from "@/lib/trip-plan";
 import { BookingAgents } from "@/components/booking-agents";
 import { BudgetTracker } from "@/components/budget-tracker";
 import { ItineraryView } from "@/components/itinerary-view";
+import { TripChat } from "@/components/trip-chat";
 import { PackingList } from "@/components/packing-list";
 import { StayOptions } from "@/components/stay-options";
 import { TicketOptions } from "@/components/ticket-options";
@@ -62,6 +64,9 @@ export function TripPlanner({ cities }: { cities: CityOption[] }) {
   const [serverErrors, setServerErrors] = useState<FieldErrors>({});
   const [failure, setFailure] = useState<string | null>(null);
   const [roomsMessage, setRoomsMessage] = useState<string | null>(null);
+  // Counts planned trips, so a new trip starts a fresh chat and day-by-day plan.
+  const [planNumber, setPlanNumber] = useState(0);
+  const [madePlan, setMadePlan] = useState<{ forChoices: string; itinerary: Itinerary } | null>(null);
 
   async function submit(trip: TripRequest) {
     setLoading(true);
@@ -81,6 +86,7 @@ export function TripPlanner({ cities }: { cities: CityOption[] }) {
       const next = data as TripPlan;
       setServerErrors({});
       setPlan(next);
+      setPlanNumber((n) => n + 1);
       setChoices({ ...NO_CHOICES, rooms: next.suggestedRooms });
       setRoomsMessage(null);
     } catch {
@@ -105,55 +111,74 @@ export function TripPlanner({ cities }: { cities: CityOption[] }) {
     setChoices(next);
   }
 
-  // Every section keeps the reading width; the itinerary widens on large screens to fit the chat.
+  // The day-by-day plan the chat may use: only the one made for this trip and these choices.
+  const choicesKey = `${planNumber}:${JSON.stringify(choices)}`;
+  const itinerary = madePlan?.forChoices === choicesKey ? madePlan.itinerary : null;
+
+  // The form keeps the reading width. Once a trip is planned, the chat sits in
+  // a right-hand column on large screens and right after the summary on phones.
   return (
-    <div className="space-y-6 *:mx-auto *:max-w-3xl">
-      <TripForm cities={cities} loading={loading} serverErrors={serverErrors} onSubmit={submit} />
-      {failure && <p className={errorBox}>{failure}</p>}
+    <div className="space-y-6">
+      <div className="mx-auto max-w-3xl space-y-6">
+        <TripForm cities={cities} loading={loading} serverErrors={serverErrors} onSubmit={submit} />
+        {failure && <p className={errorBox}>{failure}</p>}
+      </div>
 
       {plan && (
-        <>
-          <TripSummary plan={plan} />
-          <BudgetTracker budget={plan.budget} used={used} />
-          {plan.cheapestBookings !== null && plan.cheapestBookings > plan.budget.forBookings && (
-            <p className={`${notice} text-left`}>
-              The cheapest options we have cost about {formatRupees(plan.cheapestBookings)} together, more than your{" "}
-              {formatRupees(plan.budget.forBookings)} for bookings. Try a bigger budget or fewer days.
-            </p>
-          )}
-          <PackingList plan={plan} />
-          <TicketOptions
-            plan={plan}
-            outboundId={choices.outboundId}
-            returnId={choices.returnId}
-            used={used}
-            onChoose={(direction, id) =>
-              setChoices((c) => (direction === "outbound" ? { ...c, outboundId: id } : { ...c, returnId: id }))
-            }
-          />
-          <BookingAgents plan={plan} tripDetails={tripDetailsText(plan, choices)} />
-          <StayOptions
-            plan={plan}
-            stayId={choices.stayId}
-            rooms={choices.rooms}
-            used={used}
-            roomsMessage={roomsMessage}
-            onChoose={(id) => setChoices((c) => ({ ...c, stayId: id }))}
-            onRooms={changeRooms}
-          />
-          <TourOptions
-            plan={plan}
-            tourIds={choices.tourIds}
-            used={used}
-            onToggle={(id) =>
-              setChoices((c) => ({
-                ...c,
-                tourIds: c.tourIds.includes(id) ? c.tourIds.filter((t) => t !== id) : [...c.tourIds, id],
-              }))
-            }
-          />
-          <ItineraryView key={JSON.stringify(choices)} plan={plan} choices={choices} />
-        </>
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
+          <div className="lg:col-start-1 lg:row-start-1">
+            <TripSummary plan={plan} />
+          </div>
+          <aside className="lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <TripChat key={planNumber} plan={plan} choices={choices} itinerary={itinerary} />
+          </aside>
+          <div className="space-y-6 lg:col-start-1 lg:row-start-2">
+            <BudgetTracker budget={plan.budget} used={used} />
+            {plan.cheapestBookings !== null && plan.cheapestBookings > plan.budget.forBookings && (
+              <p className={`${notice} text-left`}>
+                The cheapest options we have cost about {formatRupees(plan.cheapestBookings)} together, more than your{" "}
+                {formatRupees(plan.budget.forBookings)} for bookings. Try a bigger budget or fewer days.
+              </p>
+            )}
+            <PackingList plan={plan} />
+            <TicketOptions
+              plan={plan}
+              outboundId={choices.outboundId}
+              returnId={choices.returnId}
+              used={used}
+              onChoose={(direction, id) =>
+                setChoices((c) => (direction === "outbound" ? { ...c, outboundId: id } : { ...c, returnId: id }))
+              }
+            />
+            <BookingAgents plan={plan} tripDetails={tripDetailsText(plan, choices)} />
+            <StayOptions
+              plan={plan}
+              stayId={choices.stayId}
+              rooms={choices.rooms}
+              used={used}
+              roomsMessage={roomsMessage}
+              onChoose={(id) => setChoices((c) => ({ ...c, stayId: id }))}
+              onRooms={changeRooms}
+            />
+            <TourOptions
+              plan={plan}
+              tourIds={choices.tourIds}
+              used={used}
+              onToggle={(id) =>
+                setChoices((c) => ({
+                  ...c,
+                  tourIds: c.tourIds.includes(id) ? c.tourIds.filter((t) => t !== id) : [...c.tourIds, id],
+                }))
+              }
+            />
+            <ItineraryView
+              key={choicesKey}
+              plan={plan}
+              choices={choices}
+              onPlan={(made) => setMadePlan({ forChoices: choicesKey, itinerary: made })}
+            />
+          </div>
+        </div>
       )}
     </div>
   );

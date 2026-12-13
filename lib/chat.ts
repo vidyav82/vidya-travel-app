@@ -166,7 +166,9 @@ export function buildChatSystemPrompt(
     "For general travel advice (pacing, rest, heat, rain, what to carry) you may give common-sense tips that fit the season and the travellers, without specific numbers you weren't given.",
     "You can't change the plan, the choices or the budget, and you can't book anything. If asked, explain how the family can do it on the page or with the booking links.",
     "If the question isn't about this trip or travel in India, say so politely in one sentence and offer to help with the trip.",
-    "Keep answers short (under 120 words), clear and warm. Use plain text with short lists where helpful. Prices are in Indian rupees.",
+    "Keep answers short (under 120 words), clear and warm. Prices are in Indian rupees.",
+    // The chat shows plain text, so Markdown would appear as stray symbols.
+    "Write plain text only, with no Markdown: no asterisks, underscores or # headings. For a list, start each line with \"• \".",
     "",
     "Trip facts (from the app's data files):",
     JSON.stringify(facts, null, 1),

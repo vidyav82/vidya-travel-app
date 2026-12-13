@@ -10,14 +10,14 @@ Builds on the [family itinerary](m5-family-itinerary.md).
 As a parent planning a trip with kids and seniors, I want to ask questions about my plan in a chat next to the itinerary (for example "Is day 2 too tiring for Grandma?" or "What should we do if it rains?"), so that I get answers about *my* trip without leaving the page.
 
 ## 2. Done when
-- [ ] When my day-by-day plan is showing, I see a chat panel to the right of it on a laptop, and below it on a phone.
+- [ ] As soon as I press "Plan our trip" and my trip appears, I see a chat panel on the right on a laptop (it stays in view as I scroll), and right after the trip summary on a phone. Once I press "Plan my days", the chat knows my day-by-day plan too.
 - [ ] When I ask a question, the answer appears word by word as it's written, and I can press "Stop" to end it early.
 - [ ] Answers use only my trip: my dates, season, chosen tickets, stay, tours, itinerary and budget. If something isn't in the plan or the data (for example a price or timing we don't have), the chat says it doesn't know and points me to the booking site or agent.
 - [ ] When I ask about something that isn't about my trip or travel in India, the chat politely steers me back.
 - [ ] When the AI fails, is slow, or the key is missing, I see a friendly message and my question stays in the box so I can send it again.
 
 ## 3. Not now
-- Saving the chat between visits (it's cleared when the page reloads or the plan changes)
+- Saving the chat between visits (it's cleared when the page reloads or I plan a new trip)
 - The chat changing the plan, choices or budget (it only answers)
 - Booking anything from the chat
 - Voice input, images or file uploads
@@ -39,9 +39,10 @@ As a parent planning a trip with kids and seniors, I want to ask questions about
     - Send, and Stop (an `AbortController`)
     - three starter questions to tap
     - a friendly error, with the question kept in the box
-  - `components/itinerary-view.tsx`: once the plan is ready, shows the itinerary and `TripChat` side by side
+  - `components/itinerary-view.tsx`: tells the planner when the day-by-day plan is ready, so the chat can use it
   - `components/trip-planner.tsx` and `app/page.tsx`:
-    - widen the page on large screens (`lg:max-w-6xl`) so there's room for a two-column itinerary and chat
+    - show `TripChat` as soon as the trip plan appears: in a right-hand column on large screens, right after the trip summary on phones
+    - widen the page on large screens (`lg:max-w-6xl`) so there's room for the plan and the chat side by side; the form keeps its width
     - other sections stay at the current width
     - the chat column is sticky and scrolls inside itself
   - `app/page.tsx`: changelog entry for M6
@@ -80,6 +81,7 @@ As a parent planning a trip with kids and seniors, I want to ask questions about
 - [x] Build `POST /api/chat`: check the body, rebuild the plan, stream the reply, friendly errors
 - [x] Build `components/trip-chat.tsx`: messages, streaming text, Send and Stop, starter questions, errors
 - [x] Put the chat to the right of the itinerary on large screens and below it on phones, and widen the page on large screens
+- [x] Change (asked for after testing): show the chat as soon as the trip appears, not only after "Plan my days"
 - [x] Add the route to the Commands in `CLAUDE.md`, `AGENTS.md` and `GEMINI.md`, and the M6 changelog entry
 
 ## 6. Check
